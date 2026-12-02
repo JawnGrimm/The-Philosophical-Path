@@ -1,120 +1,156 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene format=3 uid="uid://cybrjpbvx38f2"]
+
 [ext_resource type="PackedScene" path="res://scenes/actors/SimpleNPC.tscn" id="1_npc"]
 [ext_resource type="PackedScene" path="res://scenes/props/Signpost.tscn" id="2_sign"]
-[ext_resource type="Script" path="res://scripts/actors/ScheduledNPCSpot.gd" id="3_sched"]
-[ext_resource type="Script" path="res://scripts/props/RegionDiscoveryZone.gd" id="4_disc"]
-[sub_resource type="RectangleShape2D" id="bounds"]
-size = Vector2(560, 24)
-[sub_resource type="CircleShape2D" id="fountain"]
-radius = 44.0
+[ext_resource type="Script" uid="uid://pk34mjtrpmns" path="res://scripts/actors/ScheduledNPCSpot.gd" id="3_sched"]
+[ext_resource type="Script" uid="uid://dw8dje2fxaj7r" path="res://scripts/props/RegionDiscoveryZone.gd" id="4_disc"]
+
 [sub_resource type="RectangleShape2D" id="discover"]
 size = Vector2(500, 500)
-[node name="TheSevenfold" type="Node2D"]
+
+[sub_resource type="RectangleShape2D" id="bounds"]
+size = Vector2(560, 24)
+
+[sub_resource type="CircleShape2D" id="fountain"]
+radius = 44.0
+
+[node name="TheSevenfold" type="Node2D" unique_id=1306472186]
 y_sort_enabled = true
-[node name="Ground" type="Node2D" parent="."]
+
+[node name="Ground" type="Node2D" parent="." unique_id=799837931]
 z_index = -10
-[node name="ArrivalDeck" type="Polygon2D" parent="Ground"]
+
+[node name="ArrivalDeck" type="Polygon2D" parent="Ground" unique_id=1370250538]
 color = Color(0.55, 0.42, 0.28, 1)
 polygon = PackedVector2Array(-640, -140, -300, -140, -300, 140, -640, 140)
-[node name="CommuterTrain" type="Polygon2D" parent="Ground"]
+
+[node name="CommuterTrain" type="Polygon2D" parent="Ground" unique_id=371728879]
 color = Color(0.24, 0.3, 0.38, 1)
 polygon = PackedVector2Array(-630, -120, -550, -120, -550, 120, -630, 120)
-[node name="Plaza" type="Polygon2D" parent="Ground"]
+
+[node name="Plaza" type="Polygon2D" parent="Ground" unique_id=1149526576]
 color = Color(0.74, 0.71, 0.65, 1)
 polygon = PackedVector2Array(80, -380, 380, -240, 460, 80, 250, 340, -90, 340, -300, 80, -220, -240)
-[node name="WildDirtExit" type="Polygon2D" parent="Ground"]
+
+[node name="WildDirtExit" type="Polygon2D" parent="Ground" unique_id=99243198]
 color = Color(0.62, 0.52, 0.36, 1)
 polygon = PackedVector2Array(380, -70, 660, -70, 660, 70, 380, 70)
-[node name="CafePatio" type="Polygon2D" parent="Ground"]
+
+[node name="CafePatio" type="Polygon2D" parent="Ground" unique_id=1079300309]
 color = Color(0.64, 0.56, 0.48, 1)
 polygon = PackedVector2Array(-170, -230, -10, -230, -10, -120, -170, -120)
-[node name="arrival_spawn" type="Marker2D" parent="."]
+
+[node name="arrival_spawn" type="Marker2D" parent="." unique_id=231197201]
 position = Vector2(-490, 20)
-[node name="DiscoveryZone" type="Area2D" parent="."]
+
+[node name="DiscoveryZone" type="Area2D" parent="." unique_id=280547414]
 position = Vector2(80, 0)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("4_disc")
 place_id = "the_sevenfold"
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DiscoveryZone"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DiscoveryZone" unique_id=231104236]
 shape = SubResource("discover")
-[node name="Boundaries" type="StaticBody2D" parent="."]
-[node name="ArrivalWest" type="CollisionShape2D" parent="Boundaries"]
+
+[node name="Boundaries" type="StaticBody2D" parent="." unique_id=1483290964]
+
+[node name="ArrivalWest" type="CollisionShape2D" parent="Boundaries" unique_id=695607134]
 position = Vector2(-560, 0)
 shape = SubResource("bounds")
-[node name="ArrivalNorth" type="CollisionShape2D" parent="Boundaries"]
+
+[node name="ArrivalNorth" type="CollisionShape2D" parent="Boundaries" unique_id=952444580]
 position = Vector2(-360, -150)
 shape = SubResource("bounds")
-[node name="ArrivalSouth" type="CollisionShape2D" parent="Boundaries"]
+
+[node name="ArrivalSouth" type="CollisionShape2D" parent="Boundaries" unique_id=1750565023]
 position = Vector2(-360, 150)
 shape = SubResource("bounds")
-[node name="Fountain" type="StaticBody2D" parent="."]
+
+[node name="Fountain" type="StaticBody2D" parent="." unique_id=1221374958]
 position = Vector2(80, 0)
-[node name="Stone" type="Polygon2D" parent="Fountain"]
+
+[node name="Stone" type="Polygon2D" parent="Fountain" unique_id=1851338811]
 color = Color(0.55, 0.56, 0.58, 1)
 polygon = PackedVector2Array(-44, -18, -18, -44, 18, -44, 44, -18, 44, 18, 18, 44, -18, 44, -44, 18)
-[node name="Water" type="Polygon2D" parent="Fountain"]
+
+[node name="Water" type="Polygon2D" parent="Fountain" unique_id=1195229834]
 color = Color(0.28, 0.58, 0.78, 1)
 polygon = PackedVector2Array(-32, -12, -12, -32, 12, -32, 32, -12, 32, 12, 12, 32, -12, 32, -32, 12)
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Fountain"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Fountain" unique_id=1057283692]
 shape = SubResource("fountain")
-[node name="Conductor" parent="." instance=ExtResource("1_npc")]
+
+[node name="Conductor" parent="." unique_id=1579324829 instance=ExtResource("1_npc")]
 position = Vector2(-430, -55)
 npc_id = "conductor"
 npc_name = "Conductor"
 body_color = Color(0.22, 0.28, 0.42, 1)
-[node name="KioskClerk" parent="." instance=ExtResource("1_npc")]
+
+[node name="KioskClerk" parent="." unique_id=1035502923 instance=ExtResource("1_npc")]
 position = Vector2(-360, -35)
 npc_id = "kiosk"
 npc_name = "Kiosk Clerk"
 body_color = Color(0.32, 0.52, 0.38, 1)
-[node name="Socrates" parent="." instance=ExtResource("1_npc")]
+
+[node name="Socrates" parent="." unique_id=1039012672 instance=ExtResource("1_npc")]
 position = Vector2(155, 30)
 npc_id = "socrates"
 npc_name = "Socrates"
-body_color = Color(0.75, 0.72, 0.64, 1)
-[node name="EthicsAttendant" parent="." instance=ExtResource("1_npc")]
+body_color = Color(0.36, 0.38, 0.44, 1)
+
+[node name="EthicsAttendant" parent="." unique_id=594842774 instance=ExtResource("1_npc")]
 position = Vector2(80, -320)
 npc_id = "ethics_attendant"
 npc_name = "Ethics Rail"
 body_color = Color(0.28, 0.48, 0.34, 1)
-[node name="HumeSevenfoldSpot" type="Node2D" parent="."]
+
+[node name="HumeSevenfoldSpot" type="Node2D" parent="." unique_id=729723792]
 position = Vector2(-90, -170)
 script = ExtResource("3_sched")
 schedule_rule = "hume_sevenfold"
-[node name="Hume" parent="HumeSevenfoldSpot" instance=ExtResource("1_npc")]
+
+[node name="Hume" parent="HumeSevenfoldSpot" unique_id=101174660 instance=ExtResource("1_npc")]
 npc_id = "hume_sevenfold"
 npc_name = "David Hume"
 body_color = Color(0.58, 0.34, 0.26, 1)
-[node name="TimetableSign" parent="." instance=ExtResource("2_sign")]
+
+[node name="TimetableSign" parent="." unique_id=210175296 instance=ExtResource("2_sign")]
 position = Vector2(-20, 120)
-prompt_text = "Read Timetable"
 message = "TIMETABLE: Epistemology Express delayed (driver and passenger debating whether arrival precedes departure)."
-[node name="GateEpistemology" parent="." instance=ExtResource("2_sign")]
+prompt_text = "Read Timetable"
+
+[node name="GateEpistemology" parent="." unique_id=1732172761 instance=ExtResource("2_sign")]
 position = Vector2(310, -200)
-prompt_text = "Epistemology Gate"
 message = "EPISTEMOLOGY GATE: Closed for now. Can you be sure there is a train behind this gate?"
-[node name="GateMetaphysics" parent="." instance=ExtResource("2_sign")]
+prompt_text = "Epistemology Gate"
+
+[node name="GateMetaphysics" parent="." unique_id=613211287 instance=ExtResource("2_sign")]
 position = Vector2(360, -90)
-prompt_text = "Metaphysics Gate"
 message = "METAPHYSICS GATE: Stairs lead both up and down simultaneously. Service resumes later."
-[node name="GatePolitical" parent="." instance=ExtResource("2_sign")]
+prompt_text = "Metaphysics Gate"
+
+[node name="GatePolitical" parent="." unique_id=602173847 instance=ExtResource("2_sign")]
 position = Vector2(220, 270)
-prompt_text = "Political Gate"
 message = "POLITICAL PHILOSOPHY GATE: Three rival ticket booths are filibustering each other."
-[node name="GateMind" parent="." instance=ExtResource("2_sign")]
+prompt_text = "Political Gate"
+
+[node name="GateMind" parent="." unique_id=2031640331 instance=ExtResource("2_sign")]
 position = Vector2(60, 290)
-prompt_text = "Mind Gate"
 message = "PHILOSOPHY OF MIND GATE: Closed while staff confirm they are the same crew from yesterday."
-[node name="GateAesthetics" parent="." instance=ExtResource("2_sign")]
+prompt_text = "Mind Gate"
+
+[node name="GateAesthetics" parent="." unique_id=243198784 instance=ExtResource("2_sign")]
 position = Vector2(-90, 260)
-prompt_text = "Aesthetics Gate"
 message = "AESTHETICS GATE: Velvet rope only. Waiting here is the performance."
-[node name="GateLogic" parent="." instance=ExtResource("2_sign")]
+prompt_text = "Aesthetics Gate"
+
+[node name="GateLogic" parent="." unique_id=1079434647 instance=ExtResource("2_sign")]
 position = Vector2(-190, -180)
-prompt_text = "Logic & Science Gate"
 message = "LOGIC GATE: Barber inside shaves everyone who doesn't shave himself—temporarily closed."
-[node name="WildPathNote" parent="." instance=ExtResource("2_sign")]
+prompt_text = "Logic & Science Gate"
+
+[node name="WildPathNote" parent="." unique_id=2057028403 instance=ExtResource("2_sign")]
 position = Vector2(465, -45)
-prompt_text = "Wooden Post"
 message = "Unmarked dirt path east into Millbrook Countryside ->"
+prompt_text = "Wooden Post"

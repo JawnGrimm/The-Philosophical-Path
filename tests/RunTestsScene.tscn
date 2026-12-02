@@ -1,11 +1,11 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://6ut505uklafn"]
 
-[ext_resource type="Script" path="res://tests/RunTestsScene.gd" id="1_runner"]
+[ext_resource type="Script" uid="uid://dvc2ilsi2vaka" path="res://tests/RunTestsScene.gd" id="1_runner"]
 
-[node name="RunTestsScene" type="Node"]
+[node name="RunTestsScene" type="Node" unique_id=879106121]
 script = ExtResource("1_runner")
 
-[node name="ResultLabel" type="Label" parent="."]
+[node name="ResultLabel" type="Label" parent="." unique_id=1942396056]
 offset_left = 32.0
 offset_top = 32.0
 offset_right = 900.0
