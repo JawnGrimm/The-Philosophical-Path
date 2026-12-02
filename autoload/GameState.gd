@@ -4,6 +4,8 @@ signal day_advanced(new_day: int)
 signal coins_changed(new_coins: int)
 signal compass_updated(domain_id: String, value: Vector2)
 signal journal_updated()
+signal notice_emitted(text: String)
+signal sleep_sequence_requested(use_chore: bool)
 
 const SAVE_VERSION: int = 1
 const DEFAULT_SAVE_PATH: String = "user://save_v1.json"
@@ -60,6 +62,7 @@ var pending_compass_updates: Dictionary = {}
 
 var sisyphus_last_score: int = 0
 var sisyphus_best_score: int = 0
+var best_stone_skips: int = 0
 var firewood_done_day: int = 0
 
 var current_world_id: String = "overworld"
@@ -98,12 +101,21 @@ func reset_new_game() -> void:
 
 	sisyphus_last_score = 0
 	sisyphus_best_score = 0
+	best_stone_skips = 0
 	firewood_done_day = 0
 	current_world_id = "overworld"
 	current_spawn_id = "arrival_spawn"
 
 
 # --- Newcomer Kiosk & Ethics Pass Lifecycle ---
+
+func show_notice(text: String) -> void:
+	notice_emitted.emit(text)
+
+
+func request_inn_sleep(use_chore: bool) -> void:
+	sleep_sequence_requested.emit(use_chore)
+
 
 func receive_newcomer_kit() -> void:
 	if not has_travel_journal:
@@ -276,6 +288,14 @@ func record_sisyphus_score(seconds: int) -> void:
 
 # --- Journal Helpers ---
 
+func record_stone_skip(skips: int) -> void:
+	var clamped := maxi(0, skips)
+	if clamped > best_stone_skips:
+		best_stone_skips = clamped
+	journal_discoveries["pier_skips"] = "Best stone skip: %d" % best_stone_skips
+	journal_updated.emit()
+
+
 func add_discovered_place(place_id: String) -> void:
 	if not discovered_places.has(place_id):
 		discovered_places.append(place_id)
@@ -342,6 +362,7 @@ func to_save_dict() -> Dictionary:
 		"domain_compasses": serialized_compasses,
 		"sisyphus_last_score": sisyphus_last_score,
 		"sisyphus_best_score": sisyphus_best_score,
+		"best_stone_skips": best_stone_skips,
 		"firewood_done_day": firewood_done_day,
 		"current_world_id": current_world_id,
 		"current_spawn_id": current_spawn_id,
@@ -397,6 +418,7 @@ func from_save_dict(data: Dictionary) -> bool:
 
 	sisyphus_last_score = int(data.get("sisyphus_last_score", 0))
 	sisyphus_best_score = int(data.get("sisyphus_best_score", 0))
+	best_stone_skips = int(data.get("best_stone_skips", 0))
 	firewood_done_day = int(data.get("firewood_done_day", 0))
 	current_world_id = str(data.get("current_world_id", "overworld"))
 	current_spawn_id = str(data.get("current_spawn_id", "arrival_spawn"))
