@@ -1,3 +1,13 @@
-[gd_scene format=3 uid="uid://2qmppqwrb81a"]
+[gd_scene load_steps=2 format=3]
 
-[node name="RunTestsScene" type="Node2D" unique_id=78922751]
+[ext_resource type="Script" path="res://tests/RunTestsScene.gd" id="1_runner"]
+
+[node name="RunTestsScene" type="Node"]
+script = ExtResource("1_runner")
+
+[node name="ResultLabel" type="Label" parent="."]
+offset_left = 32.0
+offset_top = 32.0
+offset_right = 900.0
+offset_bottom = 400.0
+text = "Running tests..."
