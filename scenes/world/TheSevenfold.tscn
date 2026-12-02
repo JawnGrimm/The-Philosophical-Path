@@ -16,12 +16,18 @@ z_index = -10
 [node name="ArrivalDeck" type="Polygon2D" parent="Ground"]
 color = Color(0.55, 0.42, 0.28, 1)
 polygon = PackedVector2Array(-640, -140, -300, -140, -300, 140, -640, 140)
+[node name="CommuterTrain" type="Polygon2D" parent="Ground"]
+color = Color(0.24, 0.3, 0.38, 1)
+polygon = PackedVector2Array(-630, -120, -550, -120, -550, 120, -630, 120)
 [node name="Plaza" type="Polygon2D" parent="Ground"]
 color = Color(0.74, 0.71, 0.65, 1)
 polygon = PackedVector2Array(80, -380, 380, -240, 460, 80, 250, 340, -90, 340, -300, 80, -220, -240)
 [node name="WildDirtExit" type="Polygon2D" parent="Ground"]
 color = Color(0.62, 0.52, 0.36, 1)
 polygon = PackedVector2Array(380, -70, 660, -70, 660, 70, 380, 70)
+[node name="CafePatio" type="Polygon2D" parent="Ground"]
+color = Color(0.64, 0.56, 0.48, 1)
+polygon = PackedVector2Array(-170, -230, -10, -230, -10, -120, -170, -120)
 [node name="arrival_spawn" type="Marker2D" parent="."]
 position = Vector2(-490, 20)
 [node name="DiscoveryZone" type="Area2D" parent="."]
