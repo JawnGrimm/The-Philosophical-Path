@@ -1,0 +1,159 @@
+[gd_scene load_steps=11 format=3]
+[ext_resource type="Script" path="res://scripts/world/MillbrookController.gd" id="1_ctrl"]
+[ext_resource type="PackedScene" path="res://scenes/actors/SimpleNPC.tscn" id="2_npc"]
+[ext_resource type="PackedScene" path="res://scenes/actors/Goat.tscn" id="3_goat"]
+[ext_resource type="PackedScene" path="res://scenes/actors/Boulder.tscn" id="4_boulder"]
+[ext_resource type="PackedScene" path="res://scenes/props/Signpost.tscn" id="5_sign"]
+[ext_resource type="Script" path="res://scripts/Interactable.gd" id="6_interact"]
+[ext_resource type="Script" path="res://scripts/actors/ScheduledNPCSpot.gd" id="7_sched"]
+[ext_resource type="Script" path="res://scripts/props/RegionDiscoveryZone.gd" id="8_disc"]
+[sub_resource type="RectangleShape2D" id="pen_trigger"]
+size = Vector2(140, 100)
+[sub_resource type="CircleShape2D" id="use"]
+radius = 28.0
+[sub_resource type="RectangleShape2D" id="discover"]
+size = Vector2(1300, 820)
+[node name="MillbrookCountryside" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_ctrl")
+[node name="Ground" type="Node2D" parent="."]
+z_index = -10
+[node name="GrassField" type="Polygon2D" parent="Ground"]
+color = Color(0.42, 0.62, 0.34, 1)
+polygon = PackedVector2Array(-10, -480, 1480, -480, 1480, 480, -10, 480)
+[node name="MainTrail" type="Polygon2D" parent="Ground"]
+color = Color(0.62, 0.52, 0.36, 1)
+polygon = PackedVector2Array(-10, -70, 1180, -70, 1180, 60, -10, 60)
+[node name="CreekWater" type="Polygon2D" parent="Ground"]
+color = Color(0.24, 0.54, 0.74, 1)
+polygon = PackedVector2Array(120, 260, 680, 260, 680, 400, 120, 400)
+[node name="TurnipPatch" type="Polygon2D" parent="Ground"]
+color = Color(0.45, 0.34, 0.22, 1)
+polygon = PackedVector2Array(250, -210, 420, -210, 420, -100, 250, -100)
+[node name="DiscoveryZone" type="Area2D" parent="."]
+position = Vector2(720, 0)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("8_disc")
+place_id = "millbrook_countryside"
+arrival_toast = "Entered Millbrook Countryside."
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DiscoveryZone"]
+shape = SubResource("discover")
+[node name="OrchardAndPen" type="Node2D" parent="."]
+y_sort_enabled = true
+[node name="PenFence" type="StaticBody2D" parent="OrchardAndPen"]
+position = Vector2(520, -320)
+[node name="PenFloor" type="Polygon2D" parent="OrchardAndPen/PenFence"]
+z_index = -9
+color = Color(0.55, 0.45, 0.3, 1)
+polygon = PackedVector2Array(-90, -70, 90, -70, 90, 70, -90, 70)
+[node name="TopCol" type="CollisionShape2D" parent="OrchardAndPen/PenFence"]
+position = Vector2(0, -70)
+shape = SubResource("use")
+[node name="LeftCol" type="CollisionShape2D" parent="OrchardAndPen/PenFence"]
+position = Vector2(-90, 0)
+shape = SubResource("use")
+[node name="RightCol" type="CollisionShape2D" parent="OrchardAndPen/PenFence"]
+position = Vector2(90, 0)
+shape = SubResource("use")
+[node name="GoatPenTrigger" type="Area2D" parent="OrchardAndPen"]
+position = Vector2(520, -320)
+collision_layer = 0
+collision_mask = 2
+[node name="CollisionShape2D" type="CollisionShape2D" parent="OrchardAndPen/GoatPenTrigger"]
+shape = SubResource("pen_trigger")
+[node name="Farmer" parent="OrchardAndPen" instance=ExtResource("2_npc")]
+position = Vector2(210, -150)
+npc_id = "farmer"
+npc_name = "Farmer"
+body_color = Color(0.46, 0.56, 0.26, 1)
+[node name="Goat1" parent="OrchardAndPen" instance=ExtResource("3_goat")]
+position = Vector2(310, -150)
+[node name="Goat2" parent="OrchardAndPen" instance=ExtResource("3_goat")]
+position = Vector2(390, -130)
+[node name="CreekPier" type="Node2D" parent="."]
+position = Vector2(380, 220)
+[node name="PierDeck" type="Polygon2D" parent="CreekPier"]
+z_index = -5
+color = Color(0.54, 0.39, 0.24, 1)
+polygon = PackedVector2Array(-26, -10, 26, -10, 26, 48, -26, 48)
+[node name="PebbleVisual" type="Polygon2D" parent="CreekPier"]
+color = Color(0.82, 0.84, 0.86, 1)
+polygon = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+[node name="PierInteractable" type="Area2D" parent="CreekPier"]
+position = Vector2(0, 28)
+script = ExtResource("6_interact")
+prompt_text = "Skip a Stone"
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CreekPier/PierInteractable"]
+shape = SubResource("use")
+[node name="WaysideInnArea" type="Node2D" parent="."]
+y_sort_enabled = true
+[node name="InnBuilding" type="StaticBody2D" parent="WaysideInnArea"]
+position = Vector2(850, -150)
+[node name="Roof" type="Polygon2D" parent="WaysideInnArea/InnBuilding"]
+color = Color(0.58, 0.28, 0.22, 1)
+polygon = PackedVector2Array(-110, -65, 110, -65, 110, 45, -110, 45)
+[node name="Innkeeper" parent="WaysideInnArea" instance=ExtResource("2_npc")]
+position = Vector2(830, -85)
+npc_id = "innkeeper"
+npc_name = "Innkeeper"
+body_color = Color(0.66, 0.44, 0.3, 1)
+[node name="CorkboardSign" parent="WaysideInnArea" instance=ExtResource("5_sign")]
+position = Vector2(920, -88)
+prompt_text = "Read Corkboard"
+message = "WAYSIDE INN NOTICE: Room 10 coins/night (or sweep porch if broke). Firewood help wanted behind shed (+15 coins)."
+[node name="HumeInnSpot" type="Node2D" parent="WaysideInnArea"]
+position = Vector2(765, -75)
+script = ExtResource("7_sched")
+schedule_rule = "hume_inn"
+[node name="Hume" parent="WaysideInnArea/HumeInnSpot" instance=ExtResource("2_npc")]
+npc_id = "hume_inn"
+npc_name = "David Hume"
+body_color = Color(0.58, 0.34, 0.26, 1)
+[node name="BeauvoirInnSpot" type="Node2D" parent="WaysideInnArea"]
+position = Vector2(765, -75)
+script = ExtResource("7_sched")
+schedule_rule = "beauvoir_inn"
+[node name="Beauvoir" parent="WaysideInnArea/BeauvoirInnSpot" instance=ExtResource("2_npc")]
+npc_id = "beauvoir_inn"
+npc_name = "S. de Beauvoir"
+body_color = Color(0.42, 0.3, 0.52, 1)
+[node name="Firewood1" type="Node2D" parent="WaysideInnArea"]
+position = Vector2(985, -165)
+[node name="Logs" type="Polygon2D" parent="WaysideInnArea/Firewood1"]
+color = Color(0.42, 0.27, 0.14, 1)
+polygon = PackedVector2Array(-10, -6, 10, -6, 10, 6, -10, 6)
+[node name="Interactable" type="Area2D" parent="WaysideInnArea/Firewood1"]
+script = ExtResource("6_interact")
+prompt_text = "Stack Firewood"
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WaysideInnArea/Firewood1/Interactable"]
+shape = SubResource("use")
+[node name="Firewood2" type="Node2D" parent="WaysideInnArea"]
+position = Vector2(1015, -135)
+[node name="Logs" type="Polygon2D" parent="WaysideInnArea/Firewood2"]
+color = Color(0.42, 0.27, 0.14, 1)
+polygon = PackedVector2Array(-10, -6, 10, -6, 10, 6, -10, 6)
+[node name="Interactable" type="Area2D" parent="WaysideInnArea/Firewood2"]
+script = ExtResource("6_interact")
+prompt_text = "Stack Firewood"
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WaysideInnArea/Firewood2/Interactable"]
+shape = SubResource("use")
+[node name="Firewood3" type="Node2D" parent="WaysideInnArea"]
+position = Vector2(975, -110)
+[node name="Logs" type="Polygon2D" parent="WaysideInnArea/Firewood3"]
+color = Color(0.42, 0.27, 0.14, 1)
+polygon = PackedVector2Array(-10, -6, 10, -6, 10, 6, -10, 6)
+[node name="Interactable" type="Area2D" parent="WaysideInnArea/Firewood3"]
+script = ExtResource("6_interact")
+prompt_text = "Stack Firewood"
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WaysideInnArea/Firewood3/Interactable"]
+shape = SubResource("use")
+[node name="SisyphusQuarry" type="Node2D" parent="."]
+y_sort_enabled = true
+[node name="Sisyphus" parent="SisyphusQuarry" instance=ExtResource("2_npc")]
+position = Vector2(1210, 20)
+npc_id = "sisyphus"
+npc_name = "Sisyphus"
+body_color = Color(0.72, 0.56, 0.44, 1)
+[node name="Boulder" parent="SisyphusQuarry" instance=ExtResource("4_boulder")]
+position = Vector2(1275, 20)
