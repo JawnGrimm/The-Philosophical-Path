@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=14 format=3]
 [ext_resource type="Script" path="res://scripts/world/MillbrookController.gd" id="1_ctrl"]
 [ext_resource type="PackedScene" path="res://scenes/actors/SimpleNPC.tscn" id="2_npc"]
 [ext_resource type="PackedScene" path="res://scenes/actors/Goat.tscn" id="3_goat"]
@@ -9,6 +9,10 @@
 [ext_resource type="Script" path="res://scripts/props/RegionDiscoveryZone.gd" id="8_disc"]
 [sub_resource type="RectangleShape2D" id="pen_trigger"]
 size = Vector2(140, 100)
+[sub_resource type="RectangleShape2D" id="fence_h"]
+size = Vector2(60, 14)
+[sub_resource type="RectangleShape2D" id="fence_v"]
+size = Vector2(14, 140)
 [sub_resource type="CircleShape2D" id="use"]
 radius = 28.0
 [sub_resource type="RectangleShape2D" id="discover"]
@@ -47,15 +51,18 @@ position = Vector2(520, -320)
 z_index = -9
 color = Color(0.55, 0.45, 0.3, 1)
 polygon = PackedVector2Array(-90, -70, 90, -70, 90, 70, -90, 70)
-[node name="TopCol" type="CollisionShape2D" parent="OrchardAndPen/PenFence"]
-position = Vector2(0, -70)
-shape = SubResource("use")
+[node name="TopLeftCol" type="CollisionShape2D" parent="OrchardAndPen/PenFence"]
+position = Vector2(-60, -70)
+shape = SubResource("fence_h")
+[node name="TopRightCol" type="CollisionShape2D" parent="OrchardAndPen/PenFence"]
+position = Vector2(60, -70)
+shape = SubResource("fence_h")
 [node name="LeftCol" type="CollisionShape2D" parent="OrchardAndPen/PenFence"]
 position = Vector2(-90, 0)
-shape = SubResource("use")
+shape = SubResource("fence_v")
 [node name="RightCol" type="CollisionShape2D" parent="OrchardAndPen/PenFence"]
 position = Vector2(90, 0)
-shape = SubResource("use")
+shape = SubResource("fence_v")
 [node name="GoatPenTrigger" type="Area2D" parent="OrchardAndPen"]
 position = Vector2(520, -320)
 collision_layer = 0
