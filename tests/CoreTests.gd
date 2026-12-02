@@ -18,6 +18,7 @@ func run_all() -> Dictionary:
 	_test_replay_and_abstention_edge_cases()
 	_test_broke_inn_lodging_fallback()
 	_test_schedules_and_save_v1_roundtrip()
+	_test_step2_pier_and_scene_assets()
 
 	return {
 		"passed": _passed,
@@ -217,3 +218,16 @@ func _test_schedules_and_save_v1_roundtrip() -> void:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(test_path))
 	gs.free()
 	loaded.free()
+
+
+func _test_step2_pier_and_scene_assets() -> void:
+	var gs = _new_state()
+	gs.record_stone_skip(4)
+	_assert_eq(gs.best_stone_skips, 4, "Records stone skip count")
+	gs.record_stone_skip(2)
+	_assert_eq(gs.best_stone_skips, 4, "Preserves highest stone skip count")
+	_assert_true(ResourceLoader.exists("res://scenes/Main.tscn"), "Main.tscn exists")
+	_assert_true(ResourceLoader.exists("res://scenes/world/Overworld.tscn"), "Overworld.tscn exists")
+	_assert_true(ResourceLoader.exists("res://scenes/world/TheSevenfold.tscn"), "TheSevenfold.tscn exists")
+	_assert_true(ResourceLoader.exists("res://scenes/world/MillbrookCountryside.tscn"), "MillbrookCountryside.tscn exists")
+	gs.free()

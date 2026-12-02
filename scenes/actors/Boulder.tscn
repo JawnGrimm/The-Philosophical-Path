@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3]
+[ext_resource type="Script" path="res://scripts/actors/Boulder.gd" id="1_boulder"]
+[ext_resource type="Script" path="res://scripts/Interactable.gd" id="2_interact"]
+[sub_resource type="CircleShape2D" id="rock"]
+radius = 22.0
+[sub_resource type="CircleShape2D" id="use"]
+radius = 36.0
+[node name="Boulder" type="Node2D"]
+script = ExtResource("1_boulder")
+[node name="SlopeTrack" type="Line2D" parent="."]
+z_index = -5
+points = PackedVector2Array(0, 10, 0, -250)
+width = 36.0
+default_color = Color(0.56, 0.48, 0.36, 1)
+[node name="Visual" type="Node2D" parent="."]
+[node name="RockPolygon" type="Polygon2D" parent="Visual"]
+color = Color(0.48, 0.49, 0.52, 1)
+polygon = PackedVector2Array(-20, -10, -10, -22, 12, -20, 22, -6, 18, 16, -6, 22, -22, 10)
+[node name="StaticBody2D" type="StaticBody2D" parent="Visual"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Visual/StaticBody2D"]
+shape = SubResource("rock")
+[node name="Interactable" type="Area2D" parent="Visual"]
+script = ExtResource("2_interact")
+prompt_text = "Push Boulder"
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Visual/Interactable"]
+shape = SubResource("use")

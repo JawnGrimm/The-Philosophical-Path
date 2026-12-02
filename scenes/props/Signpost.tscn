@@ -1,0 +1,19 @@
+[gd_scene load_steps=5 format=3]
+[ext_resource type="Script" path="res://scripts/props/Signpost.gd" id="1_sign"]
+[ext_resource type="Script" path="res://scripts/Interactable.gd" id="2_interact"]
+[sub_resource type="RectangleShape2D" id="post"]
+size = Vector2(18, 14)
+[sub_resource type="CircleShape2D" id="use"]
+radius = 26.0
+[node name="Signpost" type="StaticBody2D"]
+script = ExtResource("1_sign")
+[node name="PostVisual" type="Polygon2D" parent="."]
+color = Color(0.48, 0.34, 0.2, 1)
+polygon = PackedVector2Array(-9, -12, 9, -12, 9, 4, -9, 4)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("post")
+[node name="Interactable" type="Area2D" parent="."]
+script = ExtResource("2_interact")
+prompt_text = "Read Sign"
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable"]
+shape = SubResource("use")
