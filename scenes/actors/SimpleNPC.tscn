@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3]
+[ext_resource type="Script" path="res://scripts/actors/SimpleNPC.gd" id="1_npc"]
+[ext_resource type="Script" path="res://scripts/Interactable.gd" id="2_interact"]
+[sub_resource type="CircleShape2D" id="body"]
+radius = 11.0
+[sub_resource type="CircleShape2D" id="use"]
+radius = 28.0
+[node name="SimpleNPC" type="StaticBody2D"]
+script = ExtResource("1_npc")
+[node name="BodyVisual" type="Polygon2D" parent="."]
+color = Color(0.65, 0.55, 0.45, 1)
+polygon = PackedVector2Array(-10, -12, 10, -12, 11, 10, -11, 10)
+[node name="HeadVisual" type="Polygon2D" parent="."]
+position = Vector2(0, -14)
+color = Color(0.94, 0.82, 0.7, 1)
+polygon = PackedVector2Array(-7, -7, 7, -7, 7, 7, -7, 7)
+[node name="NameLabel" type="Label" parent="."]
+offset_left = -64.0
+offset_top = -38.0
+offset_right = 64.0
+offset_bottom = -20.0
+horizontal_alignment = 1
+text = "NPC"
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("body")
+[node name="Interactable" type="Area2D" parent="."]
+script = ExtResource("2_interact")
+prompt_text = "Talk"
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable"]
+shape = SubResource("use")
