@@ -2,7 +2,7 @@ name: Godot CI
 
 on:
   push:
-    branches: ["main", "step-2-playable-overworld"]
+    branches: ["main", "step-2-playable-overworld", "step-3-ethics-domain-and-scheduler"]
   pull_request:
   workflow_dispatch:
 

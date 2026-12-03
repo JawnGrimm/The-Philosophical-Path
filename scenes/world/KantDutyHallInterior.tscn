@@ -1,0 +1,170 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/KantDutyHallController.gd" id="1_ctrl"]
+[ext_resource type="PackedScene" path="res://scenes/actors/SimpleNPC.tscn" id="2_npc"]
+[ext_resource type="PackedScene" path="res://scenes/actors/Player.tscn" id="3_player"]
+[ext_resource type="Script" path="res://scripts/Interactable.gd" id="4_interact"]
+[ext_resource type="Script" path="res://scripts/actors/ScheduledNPCSpot.gd" id="5_sched"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_ns"]
+size = Vector2(540, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_ew"]
+size = Vector2(24, 420)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_partition"]
+size = Vector2(20, 150)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_study_wall"]
+size = Vector2(200, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_study_gate"]
+size = Vector2(84, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_plaque"]
+size = Vector2(24, 18)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_interact"]
+radius = 28.0
+
+[node name="KantDutyHallInterior" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_ctrl")
+
+[node name="Ground" type="Node2D" parent="."]
+z_index = -10
+
+[node name="LobbyFloor" type="Polygon2D" parent="Ground"]
+color = Color(0.76, 0.74, 0.7, 1)
+polygon = PackedVector2Array(-260, -210, 260, -210, 260, 180, -260, 180)
+
+[node name="AlcoveFloor" type="Polygon2D" parent="Ground"]
+color = Color(0.64, 0.61, 0.56, 1)
+polygon = PackedVector2Array(110, -110, 255, -110, 255, 80, 110, 80)
+
+[node name="StudyFloor" type="Polygon2D" parent="Ground"]
+color = Color(0.58, 0.52, 0.48, 1)
+polygon = PackedVector2Array(-150, -205, 90, -205, 90, -110, -150, -110)
+
+[node name="from_front_door" type="Marker2D" parent="."]
+position = Vector2(0, 120)
+
+[node name="from_alley_door" type="Marker2D" parent="."]
+position = Vector2(195, -55)
+
+[node name="RoomWalls" type="StaticBody2D" parent="."]
+
+[node name="North" type="CollisionShape2D" parent="RoomWalls"]
+position = Vector2(0, -210)
+shape = SubResource("RectangleShape2D_wall_ns")
+
+[node name="South" type="CollisionShape2D" parent="RoomWalls"]
+position = Vector2(0, 180)
+shape = SubResource("RectangleShape2D_wall_ns")
+
+[node name="West" type="CollisionShape2D" parent="RoomWalls"]
+position = Vector2(-260, -15)
+shape = SubResource("RectangleShape2D_wall_ew")
+
+[node name="East" type="CollisionShape2D" parent="RoomWalls"]
+position = Vector2(260, -15)
+shape = SubResource("RectangleShape2D_wall_ew")
+
+[node name="StudyLeftWall" type="CollisionShape2D" parent="RoomWalls"]
+position = Vector2(-160, -110)
+shape = SubResource("RectangleShape2D_study_wall")
+
+[node name="StudyRightWall" type="CollisionShape2D" parent="RoomWalls"]
+position = Vector2(150, -110)
+shape = SubResource("RectangleShape2D_study_wall")
+
+[node name="PartitionWall" type="StaticBody2D" parent="."]
+position = Vector2(110, -15)
+
+[node name="Visual" type="Polygon2D" parent="PartitionWall"]
+color = Color(0.42, 0.36, 0.3, 1)
+polygon = PackedVector2Array(-10, -75, 10, -75, 10, 75, -10, 75)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PartitionWall"]
+shape = SubResource("RectangleShape2D_partition")
+
+[node name="KantStudyGate" type="StaticBody2D" parent="."]
+position = Vector2(-20, -110)
+
+[node name="Visual" type="Polygon2D" parent="KantStudyGate"]
+color = Color(0.36, 0.24, 0.16, 1)
+polygon = PackedVector2Array(-42, -10, 42, -10, 42, 10, -42, 10)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="KantStudyGate"]
+shape = SubResource("RectangleShape2D_study_gate")
+
+[node name="PostedRulesPlaque" type="StaticBody2D" parent="."]
+position = Vector2(-210, 30)
+
+[node name="Visual" type="Polygon2D" parent="PostedRulesPlaque"]
+color = Color(0.38, 0.28, 0.18, 1)
+polygon = PackedVector2Array(-12, -9, 12, -9, 12, 9, -12, 9)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PostedRulesPlaque"]
+shape = SubResource("RectangleShape2D_plaque")
+
+[node name="Interactable" type="Area2D" parent="PostedRulesPlaque"]
+script = ExtResource("4_interact")
+prompt_text = "Read Posted Rules"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PostedRulesPlaque/Interactable"]
+shape = SubResource("CircleShape2D_interact")
+
+[node name="Receptionist" parent="." instance=ExtResource("2_npc")]
+position = Vector2(-20, -25)
+npc_id = "duty_receptionist"
+npc_name = "Receptionist"
+body_color = Color(0.36, 0.36, 0.44, 1)
+
+[node name="AlcoveBaker" parent="." instance=ExtResource("2_npc")]
+position = Vector2(180, 10)
+npc_id = "duty_alcove_baker"
+npc_name = "Baker"
+body_color = Color(0.84, 0.78, 0.68, 1)
+
+[node name="KantSpot" type="Node2D" parent="."]
+position = Vector2(-20, -165)
+script = ExtResource("5_sched")
+thinker_id = "kant"
+spot_id = "ethics_duty_hall_study"
+
+[node name="Kant" parent="KantSpot" instance=ExtResource("2_npc")]
+npc_id = "duty_kant"
+npc_name = "Immanuel Kant"
+body_color = Color(0.26, 0.28, 0.38, 1)
+
+[node name="FrontExitDoor" type="Node2D" parent="."]
+position = Vector2(0, 165)
+
+[node name="Visual" type="Polygon2D" parent="FrontExitDoor"]
+color = Color(0.32, 0.22, 0.14, 1)
+polygon = PackedVector2Array(-28, -8, 28, -8, 28, 8, -28, 8)
+
+[node name="Interactable" type="Area2D" parent="FrontExitDoor"]
+script = ExtResource("4_interact")
+prompt_text = "Exit to Street"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FrontExitDoor/Interactable"]
+shape = SubResource("CircleShape2D_interact")
+
+[node name="BackStorageDoor" type="Node2D" parent="."]
+position = Vector2(246, -55)
+
+[node name="Visual" type="Polygon2D" parent="BackStorageDoor"]
+color = Color(0.42, 0.25, 0.16, 1)
+polygon = PackedVector2Array(-6, -18, 6, -18, 6, 18, -6, 18)
+
+[node name="Interactable" type="Area2D" parent="BackStorageDoor"]
+script = ExtResource("4_interact")
+prompt_text = "Back Storage Door"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BackStorageDoor/Interactable"]
+shape = SubResource("CircleShape2D_interact")
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+position = Vector2(0, 120)

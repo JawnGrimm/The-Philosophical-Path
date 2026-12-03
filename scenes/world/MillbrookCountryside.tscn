@@ -112,7 +112,8 @@ message = "WAYSIDE INN NOTICE: Room 10 coins/night (or sweep porch if broke). Fi
 [node name="HumeInnSpot" type="Node2D" parent="WaysideInnArea"]
 position = Vector2(765, -75)
 script = ExtResource("7_sched")
-schedule_rule = "hume_inn"
+thinker_id = "hume"
+spot_id = "world_wayside_inn"
 [node name="Hume" parent="WaysideInnArea/HumeInnSpot" instance=ExtResource("2_npc")]
 npc_id = "hume_inn"
 npc_name = "David Hume"
@@ -120,7 +121,8 @@ body_color = Color(0.58, 0.34, 0.26, 1)
 [node name="BeauvoirInnSpot" type="Node2D" parent="WaysideInnArea"]
 position = Vector2(765, -75)
 script = ExtResource("7_sched")
-schedule_rule = "beauvoir_inn"
+thinker_id = "beauvoir"
+spot_id = "world_wayside_inn"
 [node name="Beauvoir" parent="WaysideInnArea/BeauvoirInnSpot" instance=ExtResource("2_npc")]
 npc_id = "beauvoir_inn"
 npc_name = "S. de Beauvoir"

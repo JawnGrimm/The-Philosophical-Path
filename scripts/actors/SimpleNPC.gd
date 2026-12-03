@@ -1,13 +1,24 @@
 extends StaticBody2D
+
+const CharacterAnimator = preload("res://scripts/actors/CharacterAnimator.gd")
 @export var npc_id := ""
 @export var npc_name := "Resident"
 @export var body_color := Color(0.65, 0.55, 0.45, 1)
 @export_multiline var default_line := "..."
 @onready var body_visual: Polygon2D = $BodyVisual
+@onready var head_visual: Polygon2D = $HeadVisual
+@onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var name_label: Label = $NameLabel
 @onready var interactable: Interactable = $Interactable
 func _ready() -> void:
 	body_visual.color = body_color
+	var sprite_key := _get_sprite_key()
+	if not sprite_key.is_empty():
+		body_visual.visible = false
+		head_visual.visible = false
+		CharacterAnimator.configure(animated_sprite, sprite_key)
+	else:
+		animated_sprite.visible = false
 	name_label.text = npc_name
 	interactable.prompt_text = "Talk to %s" % npc_name
 	interactable.interacted.connect(_on_interacted)
@@ -31,9 +42,45 @@ func _on_interacted(_actor: Node) -> void:
 				GameState.show_notice("Socrates: \"Still wandering, my friend? Come back anytime you want to compare notes on what that journal says about you.\"")
 		"ethics_attendant":
 			if GameState.can_board_ethics_outbound():
-				GameState.show_notice("Attendant: \"Ethics line is active—your %s covers boarding! (Ethics station opens in Step 4.)\"" % ("free newcomer pass" if GameState.ethics_pass_state == "issued" else "5-coin fare"))
+				var fare_note := "free newcomer pass" if GameState.ethics_pass_state == "issued" else "5-coin fare"
+				GameState.consume_ethics_outbound_fare()
+				GameState.request_train_ride("ethics_domain", "ethics_station_spawn", "Train to Ethics Domain (%s)..." % fare_note)
 			else:
 				GameState.show_notice("Attendant: \"Ordinary fare is 5 coins once your newcomer pass is used.\"")
+		"ethics_return_attendant":
+			if GameState.can_board_ethics_return():
+				var ret_note := "free return pass" if GameState.ethics_pass_state == "outbound_used" else "5-coin fare"
+				GameState.consume_ethics_return_fare()
+				GameState.request_train_ride("the_sevenfold", "sevenfold_ethics_platform", "Returning to The Sevenfold (%s)..." % ret_note)
+			else:
+				GameState.show_notice("Attendant: \"Return fare is 5 coins.\"")
+		"aristotle":
+			GameState.journal_people["aristotle"] = "Aristotle — Exhausted neighbor trying to keep Ethics balanced."
+			if GameState.is_encounter_replay("duty_hall"):
+				var c: Vector2 = GameState.domain_compasses["ethics"]
+				var aristotle_outcome := str(GameState.encounter_story_outcomes["duty_hall"])
+				GameState.show_notice("Aristotle: \"So Duty Hall ended in '%s' (Ethics [%.2f, %.2f]). Not quite the Golden Mean, yet here you stand.\"" % [aristotle_outcome, c.x, c.y])
+			else:
+				GameState.show_notice("Aristotle: \"Welcome to the neighborhood. Nobody here agrees on moderation—try Kant's Duty Hall up the street if you want to see it firsthand.\"")
+		"mencius":
+			GameState.journal_people["mencius"] = "Mencius — Quiet presence by the neighborhood well."
+			GameState.show_notice("Mencius: \"If you saw a child teetering on this well's edge, you wouldn't stop to consult a rulebook before reaching out.\"")
+		"beauvoir_ethics":
+			GameState.journal_people["beauvoir"] = "Simone de Beauvoir — Runs the Neighborhood Bookshop when not traveling."
+			GameState.show_notice("Beauvoir: \"Every choice in this street makes you who you're becoming—even pretending you had no choice.\"")
+		"ethics_baker":
+			var baker_outcome := str(GameState.encounter_story_outcomes.get("duty_hall", ""))
+			match baker_outcome:
+				"truth":
+					GameState.show_notice("Baker: \"You told the clerk right where I was standing. Paid the fine—no free bread today.\"")
+				"white_lie", "alley_escape":
+					GameState.show_notice("Baker: \"Still grateful you kept me out of that fine! Look after that fresh loaf.\"")
+				"refused":
+					GameState.show_notice("Baker: \"You didn't turn me in, at least. Slipped out while they argued over forms.\"")
+				_:
+					GameState.show_notice("Baker: \"Morning! Hoping Duty Hall doesn't come chasing me over pastry regulation 4B today...\"")
+		"duty_receptionist", "duty_kant":
+			pass
 		"farmer":
 			if GameState.world_flags.get("goats_herded", false):
 				GameState.show_notice("Farmer: \"Both goats back in the fence! Enjoy that apple—turnips are safe for another afternoon.\"")
@@ -55,3 +102,22 @@ func _on_interacted(_actor: Node) -> void:
 			GameState.show_notice("Sisyphus: \"Care to lend a hand behind the rock? Or just watch—either way, it'll still be here.\"")
 		_:
 			GameState.show_notice("%s: \"%s\"" % [npc_name, default_line])
+
+func _get_sprite_key() -> String:
+	match npc_id:
+		"kiosk":
+			return "kiosk_clerk"
+		"conductor", "ethics_attendant", "ethics_return_attendant":
+			return "conductor"
+		"farmer":
+			return "farmer"
+		"innkeeper":
+			return "innkeeper"
+		"hume_inn", "hume_sevenfold":
+			return "David_Hume"
+		"beauvoir_ethics", "beauvoir_inn":
+			return "Simone_de_Beauvoir"
+		"sisyphus":
+			return "Sisyphus"
+		_:
+			return ""

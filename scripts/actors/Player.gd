@@ -1,4 +1,6 @@
 extends CharacterBody2D
+
+const CharacterAnimator = preload("res://scripts/actors/CharacterAnimator.gd")
 signal interaction_target_changed(target: Interactable)
 enum State { FREE, DIALOGUE, JOURNAL_OPEN, PUSHING_BOULDER, TRANSITIONING }
 @export var move_speed := 165.0
@@ -7,11 +9,17 @@ var state: State = State.FREE
 var facing_dir := Vector2.DOWN
 var _current_target: Interactable
 var _active_boulder: Node
+@onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var body_visual: Polygon2D = $BodyVisual
+@onready var head_visual: Polygon2D = $HeadVisual
 @onready var interact_pivot: Node2D = $InteractPivot
 @onready var interact_area: Area2D = $InteractPivot/InteractArea
 func _ready() -> void:
 	add_to_group("player")
 	_ensure_default_inputs()
+	body_visual.visible = false
+	head_visual.visible = false
+	CharacterAnimator.configure(animated_sprite, "player")
 	interact_pivot.rotation = facing_dir.angle()
 func _physics_process(delta: float) -> void:
 	match state:
@@ -62,6 +70,7 @@ func _process_free_movement() -> void:
 		interact_pivot.rotation = facing_dir.angle()
 	velocity = input_vec * move_speed
 	move_and_slide()
+	animated_sprite.play("walk" if input_vec.length_squared() > 0.0 else "idle")
 func _process_boulder_push(delta: float) -> void:
 	if _active_boulder == null or not _active_boulder.has_method("step_push_from_player"):
 		end_boulder_push()

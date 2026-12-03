@@ -18,6 +18,7 @@ func run_all() -> Dictionary:
 	_test_replay_and_abstention_edge_cases()
 	_test_broke_inn_lodging_fallback()
 	_test_schedules_and_save_v1_roundtrip()
+	_test_thinker_scheduler_and_ethics_scenes()
 	_test_step2_pier_and_scene_assets()
 
 	return {
@@ -218,6 +219,26 @@ func _test_schedules_and_save_v1_roundtrip() -> void:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(test_path))
 	gs.free()
 	loaded.free()
+
+
+func _test_thinker_scheduler_and_ethics_scenes() -> void:
+	var gs = _new_state()
+	_assert_eq(gs.get_thinker_location("kant"), "ethics_duty_hall_study", "Kant defaults to Duty Hall Study")
+	_assert_eq(gs.get_thinker_location("socrates"), "epistemology_agora_steps", "Socrates defaults to Agora Steps")
+	_assert_eq(gs.get_thinker_location("aristotle"), "ethics_neighborhood_square", "Aristotle defaults to Neighborhood Square")
+	_assert_eq(gs.get_thinker_location("james"), "epistemology_pragmatist_study", "William James defaults to Pragmatist Study")
+	_assert_eq(gs.get_thinker_location("unknown_thinker"), "", "Unknown Thinker has no invented location")
+
+	_assert_eq(gs.get_thinker_location("beauvoir"), "ethics_neighborhood_bookshop", "Day 1: Beauvoir at Ethics Bookshop")
+	gs.advance_day()
+	_assert_eq(gs.get_thinker_location("beauvoir"), "world_wayside_inn", "Day 2: Beauvoir travels to Wayside Inn")
+	_assert_eq(gs.get_thinker_location("hume"), "the_sevenfold_cafe", "Day 2: Hume at Sevenfold Cafe")
+
+	_assert_true(ResourceLoader.exists("res://scenes/world/EthicsDomain.tscn"), "EthicsDomain.tscn exists")
+	_assert_true(ResourceLoader.exists("res://scenes/world/KantDutyHallInterior.tscn"), "KantDutyHallInterior.tscn exists")
+	_assert_true(ResourceLoader.exists("res://scenes/ui/TrainTransitionOverlay.tscn"), "TrainTransitionOverlay.tscn exists")
+	_assert_true(ResourceLoader.exists("res://scenes/ui/ChoiceOverlay.tscn"), "ChoiceOverlay.tscn exists")
+	gs.free()
 
 
 func _test_step2_pier_and_scene_assets() -> void:

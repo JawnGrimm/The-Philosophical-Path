@@ -1,12 +1,25 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=7 format=3]
+
 [ext_resource type="Script" path="res://scripts/Main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="2_hud"]
 [ext_resource type="PackedScene" path="res://scenes/ui/SisyphusScoreOverlay.tscn" id="3_sisyphus"]
 [ext_resource type="PackedScene" path="res://scenes/ui/SleepTransitionOverlay.tscn" id="4_sleep"]
+[ext_resource type="PackedScene" path="res://scenes/ui/TrainTransitionOverlay.tscn" id="5_train"]
+[ext_resource type="PackedScene" path="res://scenes/ui/ChoiceOverlay.tscn" id="6_choice"]
+
 [node name="Main" type="Node"]
 script = ExtResource("1_main")
+
 [node name="WorldRoot" type="Node2D" parent="."]
+
 [node name="UILayer" type="CanvasLayer" parent="."]
+
 [node name="HUD" parent="UILayer" instance=ExtResource("2_hud")]
+
 [node name="SisyphusScoreOverlay" parent="UILayer" instance=ExtResource("3_sisyphus")]
+
 [node name="SleepTransitionOverlay" parent="UILayer" instance=ExtResource("4_sleep")]
+
+[node name="TrainTransitionOverlay" parent="UILayer" instance=ExtResource("5_train")]
+
+[node name="ChoiceOverlay" parent="UILayer" instance=ExtResource("6_choice")]
