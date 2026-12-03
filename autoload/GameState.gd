@@ -6,6 +6,53 @@ signal compass_updated(domain_id: String, value: Vector2)
 signal journal_updated()
 signal notice_emitted(text: String)
 signal sleep_sequence_requested(use_chore: bool)
+signal train_ride_requested(target_world_id: String, target_spawn_id: String, label: String)
+signal choice_menu_requested(prompt: String, choices: Array, callback: Callable)
+
+const THINKER_HOME_SPOTS := {
+	"aristotle": "ethics_neighborhood_square",
+	"kant": "ethics_duty_hall_study",
+	"mill": "ethics_utility_works",
+	"epictetus": "ethics_stoic_ridge",
+	"epicurus": "ethics_walled_garden",
+	"mencius": "ethics_village_well",
+	"beauvoir": "ethics_neighborhood_bookshop",
+	"weil": "ethics_parish_clinic",
+	"socrates": "epistemology_agora_steps",
+	"hume": "epistemology_crooked_pint",
+	"spinoza": "epistemology_geometric_study",
+	"locke": "epistemology_blank_slate_inn",
+	"pyrrho": "epistemology_mist_tower",
+	"james": "epistemology_pragmatist_study",
+	"plato": "metaphysics_blueprint_plaza",
+	"parmenides": "metaphysics_unmoved_cube",
+	"heraclitus": "metaphysics_riverside_camp",
+	"sartre": "metaphysics_diy_existence_shop",
+	"kierkegaard": "metaphysics_cliff_chapel",
+	"camus": "metaphysics_overlook_cafe",
+	"machiavelli": "political_civic_balcony",
+	"hobbes": "political_leviathan_courthouse",
+	"rousseau": "political_commons_sawmill",
+	"diogenes": "political_clay_barrel",
+	"hipparchia": "political_clay_barrel",
+	"wollstonecraft": "political_pamphlet_press",
+	"confucius": "political_magistrates_courtyard",
+	"arendt": "political_public_archive_bench",
+	"zhuangzi": "mind_butterfly_pavilion",
+	"descartes": "mind_pineal_manor",
+	"turing": "mind_imitation_parlor",
+	"dogen": "mind_no_self_tea_house",
+	"ibn_sina": "mind_floating_terrace",
+	"schopenhauer": "aesthetics_misery_cafe",
+	"nietzsche": "aesthetics_dionysian_amphitheater",
+	"wilde": "aesthetics_velvet_salon",
+	"benjamin": "aesthetics_mechanical_copy_shop",
+	"russell": "logic_brass_logic_tower",
+	"popper": "logic_falsification_lab",
+	"kuhn": "logic_paradigm_observatory",
+	"ockham": "logic_razor_works",
+	"hypatia": "logic_astrolabe_courtyard",
+}
 
 const SAVE_VERSION: int = 1
 const DEFAULT_SAVE_PATH: String = "user://save_v1.json"
@@ -312,18 +359,41 @@ func add_experience(encounter_id: String, title: String, summary: String) -> voi
 	journal_updated.emit()
 
 
-# --- NPC Schedule Helper (Day 1 vs Day 2+) ---
+# --- Thinker Location Resolution ---
+# Unscheduled Thinkers remain at their canonical primary home address.
+# Travel exceptions below are explicit authored day-based assignments.
+
+func get_thinker_location(thinker_id: String) -> String:
+	match thinker_id:
+		"hume":
+			if day_count == 1:
+				return "world_wayside_inn"
+			return "the_sevenfold_cafe"
+		"beauvoir":
+			if day_count >= 2:
+				return "world_wayside_inn"
+			return THINKER_HOME_SPOTS["beauvoir"]
+	return str(THINKER_HOME_SPOTS.get(thinker_id, ""))
+
 
 func is_hume_at_wayside_inn() -> bool:
-	return day_count == 1
+	return get_thinker_location("hume") == "world_wayside_inn"
 
 
 func is_hume_at_sevenfold() -> bool:
-	return day_count >= 2
+	return get_thinker_location("hume") == "the_sevenfold_cafe"
 
 
 func is_beauvoir_at_wayside_inn() -> bool:
-	return day_count >= 2
+	return get_thinker_location("beauvoir") == "world_wayside_inn"
+
+
+func request_train_ride(target_world_id: String, target_spawn_id: String, label: String) -> void:
+	train_ride_requested.emit(target_world_id, target_spawn_id, label)
+
+
+func request_choices(prompt: String, choices: Array, callback: Callable) -> void:
+	choice_menu_requested.emit(prompt, choices, callback)
 
 
 # --- Save / Load (Versioned JSON, Vector2 <-> [x, y]) ---
