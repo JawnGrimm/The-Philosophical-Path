@@ -47,8 +47,8 @@ func _on_interacted(_actor: Node) -> void:
 			GameState.journal_people["aristotle"] = "Aristotle — Exhausted neighbor trying to keep Ethics balanced."
 			if GameState.is_encounter_replay("duty_hall"):
 				var c: Vector2 = GameState.domain_compasses["ethics"]
-				var outcome := str(GameState.encounter_story_outcomes["duty_hall"])
-				GameState.show_notice("Aristotle: \"So Duty Hall ended in '%s' (Ethics [%.2f, %.2f]). Not quite the Golden Mean, yet here you stand.\"" % [outcome, c.x, c.y])
+				var aristotle_outcome := str(GameState.encounter_story_outcomes["duty_hall"])
+				GameState.show_notice("Aristotle: \"So Duty Hall ended in '%s' (Ethics [%.2f, %.2f]). Not quite the Golden Mean, yet here you stand.\"" % [aristotle_outcome, c.x, c.y])
 			else:
 				GameState.show_notice("Aristotle: \"Welcome to the neighborhood. Nobody here agrees on moderation—try Kant's Duty Hall up the street if you want to see it firsthand.\"")
 		"mencius":
@@ -58,8 +58,8 @@ func _on_interacted(_actor: Node) -> void:
 			GameState.journal_people["beauvoir"] = "Simone de Beauvoir — Runs the Neighborhood Bookshop when not traveling."
 			GameState.show_notice("Beauvoir: \"Every choice in this street makes you who you're becoming—even pretending you had no choice.\"")
 		"ethics_baker":
-			var outcome := str(GameState.encounter_story_outcomes.get("duty_hall", ""))
-			match outcome:
+			var baker_outcome := str(GameState.encounter_story_outcomes.get("duty_hall", ""))
+			match baker_outcome:
 				"truth":
 					GameState.show_notice("Baker: \"You told the clerk right where I was standing. Paid the fine—no free bread today.\"")
 				"white_lie", "alley_escape":
