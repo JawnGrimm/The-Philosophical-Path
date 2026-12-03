@@ -31,9 +31,45 @@ func _on_interacted(_actor: Node) -> void:
 				GameState.show_notice("Socrates: \"Still wandering, my friend? Come back anytime you want to compare notes on what that journal says about you.\"")
 		"ethics_attendant":
 			if GameState.can_board_ethics_outbound():
-				GameState.show_notice("Attendant: \"Ethics line is active—your %s covers boarding! (Ethics station opens in Step 4.)\"" % ("free newcomer pass" if GameState.ethics_pass_state == "issued" else "5-coin fare"))
+				var fare_note := "free newcomer pass" if GameState.ethics_pass_state == "issued" else "5-coin fare"
+				GameState.consume_ethics_outbound_fare()
+				GameState.request_train_ride("ethics_domain", "ethics_station_spawn", "Train to Ethics Domain (%s)..." % fare_note)
 			else:
 				GameState.show_notice("Attendant: \"Ordinary fare is 5 coins once your newcomer pass is used.\"")
+		"ethics_return_attendant":
+			if GameState.can_board_ethics_return():
+				var ret_note := "free return pass" if GameState.ethics_pass_state == "outbound_used" else "5-coin fare"
+				GameState.consume_ethics_return_fare()
+				GameState.request_train_ride("the_sevenfold", "sevenfold_ethics_platform", "Returning to The Sevenfold (%s)..." % ret_note)
+			else:
+				GameState.show_notice("Attendant: \"Return fare is 5 coins.\"")
+		"aristotle":
+			GameState.journal_people["aristotle"] = "Aristotle — Exhausted neighbor trying to keep Ethics balanced."
+			if GameState.is_encounter_replay("duty_hall"):
+				var c: Vector2 = GameState.domain_compasses["ethics"]
+				var outcome := str(GameState.encounter_story_outcomes["duty_hall"])
+				GameState.show_notice("Aristotle: \"So Duty Hall ended in '%s' (Ethics [%.2f, %.2f]). Not quite the Golden Mean, yet here you stand.\"" % [outcome, c.x, c.y])
+			else:
+				GameState.show_notice("Aristotle: \"Welcome to the neighborhood. Nobody here agrees on moderation—try Kant's Duty Hall up the street if you want to see it firsthand.\"")
+		"mencius":
+			GameState.journal_people["mencius"] = "Mencius — Quiet presence by the neighborhood well."
+			GameState.show_notice("Mencius: \"If you saw a child teetering on this well's edge, you wouldn't stop to consult a rulebook before reaching out.\"")
+		"beauvoir_ethics":
+			GameState.journal_people["beauvoir"] = "Simone de Beauvoir — Runs the Neighborhood Bookshop when not traveling."
+			GameState.show_notice("Beauvoir: \"Every choice in this street makes you who you're becoming—even pretending you had no choice.\"")
+		"ethics_baker":
+			var outcome := str(GameState.encounter_story_outcomes.get("duty_hall", ""))
+			match outcome:
+				"truth":
+					GameState.show_notice("Baker: \"You told the clerk right where I was standing. Paid the fine—no free bread today.\"")
+				"white_lie", "alley_escape":
+					GameState.show_notice("Baker: \"Still grateful you kept me out of that fine! Look after that fresh loaf.\"")
+				"refused":
+					GameState.show_notice("Baker: \"You didn't turn me in, at least. Slipped out while they argued over forms.\"")
+				_:
+					GameState.show_notice("Baker: \"Morning! Hoping Duty Hall doesn't come chasing me over pastry regulation 4B today...\"")
+		"duty_receptionist", "duty_kant":
+			pass
 		"farmer":
 			if GameState.world_flags.get("goats_herded", false):
 				GameState.show_notice("Farmer: \"Both goats back in the fence! Enjoy that apple—turnips are safe for another afternoon.\"")
