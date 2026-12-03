@@ -108,7 +108,8 @@ body_color = Color(0.28, 0.48, 0.34, 1)
 [node name="HumeSevenfoldSpot" type="Node2D" parent="." unique_id=729723792]
 position = Vector2(-90, -170)
 script = ExtResource("3_sched")
-schedule_rule = "hume_sevenfold"
+thinker_id = "hume"
+spot_id = "the_sevenfold_cafe"
 
 [node name="Hume" parent="HumeSevenfoldSpot" unique_id=101174660 instance=ExtResource("1_npc")]
 npc_id = "hume_sevenfold"
