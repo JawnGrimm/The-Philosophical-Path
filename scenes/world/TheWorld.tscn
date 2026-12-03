@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/MillbrookCountryside.tscn" id="1_millbrook"]
+[ext_resource type="PackedScene" path="res://scenes/actors/Player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/props/DoorPortal.tscn" id="3_door"]
+
+[node name="TheWorld" type="Node2D"]
+y_sort_enabled = true
+
+[node name="MillbrookCountryside" parent="." instance=ExtResource("1_millbrook")]
+
+[node name="from_sevenfold" type="Marker2D" parent="."]
+position = Vector2(56, 0)
+
+[node name="DoorToSevenfold" parent="." instance=ExtResource("3_door")]
+position = Vector2(10, 0)
+target_world_id = "the_sevenfold"
+target_spawn_id = "from_world_door"
+door_label = "To Sevenfold"
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(56, 0)
