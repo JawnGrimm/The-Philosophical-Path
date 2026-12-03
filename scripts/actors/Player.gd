@@ -70,7 +70,7 @@ func _process_free_movement() -> void:
 		interact_pivot.rotation = facing_dir.angle()
 	velocity = input_vec * move_speed
 	move_and_slide()
-	animated_sprite.play("walk" if input_vec.length_squared() > 0.0 else "idle")
+	CharacterAnimator.play(animated_sprite, CharacterAnimator.direction_from_vector(facing_dir), input_vec.length_squared() > 0.0)
 func _process_boulder_push(delta: float) -> void:
 	if _active_boulder == null or not _active_boulder.has_method("step_push_from_player"):
 		end_boulder_push()
