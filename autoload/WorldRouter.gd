@@ -3,7 +3,8 @@ extends Node
 signal world_changed(world_id: String, spawn_id: String)
 
 const WORLD_SCENES := {
-	"overworld": "res://scenes/world/Overworld.tscn",
+	"the_sevenfold": "res://scenes/world/TheSevenfold.tscn",
+	"the_world": "res://scenes/world/TheWorld.tscn",
 	"ethics_domain": "res://scenes/world/EthicsDomain.tscn",
 	"kant_duty_hall_interior": "res://scenes/world/KantDutyHallInterior.tscn",
 }
