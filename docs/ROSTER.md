@@ -68,3 +68,16 @@ These are less frequent visits and cameos, especially as additional Domains beco
 ## 5. Scope
 
 This roster covers the Thinkers and travel behavior listed above. It does not by itself define ordinary NPC schedules, dialogue, encounter outcomes, or the exact time windows for visits. Those belong to their respective systems and authored content.
+
+## 6. Confirmed Primary Address Updates
+
+The following primary addresses are explicitly confirmed by the latest roster update:
+
+- **Socrates:** Epistemology — Agora Steps.
+- **Simone de Beauvoir:** Ethics — Neighborhood Bookshop.
+- **Simone Weil:** Ethics — Parish Clinic.
+- **William James:** Epistemology — Pragmatist Study.
+
+The latest roster pass also resolves the eight previously ambiguous primary-address entries. Each Thinker has one primary address; the travel stops above remain visits, not alternate residences.
+
+**William James travel status:** his home address is confirmed above. No travel destinations or schedule frequency are specified in this travel map, so none should be invented; he remains at the Pragmatist Study unless a later authored schedule or event assigns a visit.
