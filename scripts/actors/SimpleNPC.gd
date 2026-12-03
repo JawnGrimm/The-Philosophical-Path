@@ -1,13 +1,24 @@
 extends StaticBody2D
+
+const CharacterAnimator = preload("res://scripts/actors/CharacterAnimator.gd")
 @export var npc_id := ""
 @export var npc_name := "Resident"
 @export var body_color := Color(0.65, 0.55, 0.45, 1)
 @export_multiline var default_line := "..."
 @onready var body_visual: Polygon2D = $BodyVisual
+@onready var head_visual: Polygon2D = $HeadVisual
+@onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var name_label: Label = $NameLabel
 @onready var interactable: Interactable = $Interactable
 func _ready() -> void:
 	body_visual.color = body_color
+	var sprite_key := _get_sprite_key()
+	if not sprite_key.is_empty():
+		body_visual.visible = false
+		head_visual.visible = false
+		CharacterAnimator.configure(animated_sprite, sprite_key)
+	else:
+		animated_sprite.visible = false
 	name_label.text = npc_name
 	interactable.prompt_text = "Talk to %s" % npc_name
 	interactable.interacted.connect(_on_interacted)
@@ -91,3 +102,22 @@ func _on_interacted(_actor: Node) -> void:
 			GameState.show_notice("Sisyphus: \"Care to lend a hand behind the rock? Or just watch—either way, it'll still be here.\"")
 		_:
 			GameState.show_notice("%s: \"%s\"" % [npc_name, default_line])
+
+func _get_sprite_key() -> String:
+	match npc_id:
+		"kiosk":
+			return "kiosk_clerk"
+		"conductor", "ethics_attendant", "ethics_return_attendant":
+			return "conductor"
+		"farmer":
+			return "farmer"
+		"innkeeper":
+			return "innkeeper"
+		"hume_inn", "hume_sevenfold":
+			return "David_Hume"
+		"beauvoir_ethics", "beauvoir_inn":
+			return "Simone_de_Beauvoir"
+		"sisyphus":
+			return "Sisyphus"
+		_:
+			return ""
