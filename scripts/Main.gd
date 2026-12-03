@@ -11,7 +11,7 @@ func _ready() -> void:
 	WorldRouter.world_changed.connect(_on_world_changed)
 	GameState.notice_emitted.connect(hud.show_notice)
 	GameState.sleep_sequence_requested.connect(_on_sleep_sequence_requested)
-	if ResourceLoader.exists(WorldRouter.WORLD_SCENES["overworld"]):
+	if ResourceLoader.exists(WorldRouter.WORLD_SCENES["the_sevenfold"]):
 		WorldRouter.transition_to(GameState.current_world_id, GameState.current_spawn_id)
 
 func _on_world_changed(_world_id: String, _spawn_id: String) -> void:
