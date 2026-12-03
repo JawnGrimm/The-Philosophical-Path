@@ -27,9 +27,20 @@ func _unhandled_input(event: InputEvent) -> void:
 		if _current_target != null and _current_target.can_interact(self):
 			_current_target.interact(self)
 			get_viewport().set_input_as_handled()
-	elif state == State.PUSHING_BOULDER and event.is_action_pressed("cancel"):
-		end_boulder_push()
-		get_viewport().set_input_as_handled()
+	elif state == State.PUSHING_BOULDER:
+		if event.is_action_pressed("cancel") or event.is_action_pressed("move_down"):
+			end_boulder_push()
+			get_viewport().set_input_as_handled()
+		elif event.is_action_pressed("move_up") or event.is_action_pressed("interact"):
+			if _active_boulder != null and _active_boulder.has_method("register_mash_tap"):
+				_active_boulder.register_mash_tap()
+			get_viewport().set_input_as_handled()
+		elif event is InputEventMouseButton:
+			var mb := event as InputEventMouseButton
+			if mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT:
+				if _active_boulder != null and _active_boulder.has_method("register_mash_tap"):
+					_active_boulder.register_mash_tap()
+				get_viewport().set_input_as_handled()
 func set_state(new_state: State) -> void:
 	state = new_state
 	if state != State.FREE:
@@ -58,13 +69,15 @@ func _process_boulder_push(delta: float) -> void:
 	_active_boulder.step_push_from_player(self, Input.get_vector("move_left", "move_right", "move_up", "move_down"), delta, push_move_speed)
 func _update_interaction_target() -> void:
 	var best: Interactable = null
-	var best_score := -INF
+	var best_score: float = -INF
 	for area in interact_area.get_overlapping_areas():
 		if area is Interactable and area.can_interact(self):
-			var score := float(area.priority) * 1000.0 - global_position.distance_to(area.global_position)
+			var target := area as Interactable
+			var dist: float = global_position.distance_to(target.global_position)
+			var score: float = float(target.interact_priority) * 1000.0 - dist
 			if score > best_score:
 				best_score = score
-				best = area
+				best = target
 	_set_current_target(best)
 func _set_current_target(target: Interactable) -> void:
 	if _current_target == target:
