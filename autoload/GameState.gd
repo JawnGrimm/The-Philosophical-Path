@@ -65,7 +65,7 @@ var sisyphus_best_score: int = 0
 var best_stone_skips: int = 0
 var firewood_done_day: int = 0
 
-var current_world_id: String = "the_sevenfold
+var current_world_id: String = "the_sevenfold"
 var current_spawn_id: String = "arrival_spawn"
 
 
@@ -103,7 +103,7 @@ func reset_new_game() -> void:
 	sisyphus_best_score = 0
 	best_stone_skips = 0
 	firewood_done_day = 0
-	current_world_id = "the_sevenfold
+	current_world_id = "the_sevenfold"
 	current_spawn_id = "arrival_spawn"
 
 
@@ -420,7 +420,7 @@ func from_save_dict(data: Dictionary) -> bool:
 	sisyphus_best_score = int(data.get("sisyphus_best_score", 0))
 	best_stone_skips = int(data.get("best_stone_skips", 0))
 	firewood_done_day = int(data.get("firewood_done_day", 0))
-	current_world_id = str(data.get("current_world_id", "the_sevenfold))
+	current_world_id = str(data.get("current_world_id", "the_sevenfold"))
 	current_spawn_id = str(data.get("current_spawn_id", "arrival_spawn"))
 	return true
 
