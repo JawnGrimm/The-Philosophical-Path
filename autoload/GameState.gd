@@ -462,9 +462,9 @@ func from_save_dict(data: Dictionary) -> bool:
 	journal_people = data.get("journal_people", {}).duplicate(true)
 
 	journal_experiences.clear()
-	for exp in data.get("journal_experiences", []):
-		if exp is Dictionary:
-			journal_experiences.append(exp.duplicate(true))
+	for exp_entry in data.get("journal_experiences", []):
+		if exp_entry is Dictionary:
+			journal_experiences.append(exp_entry.duplicate(true))
 
 	journal_discoveries = data.get("journal_discoveries", {}).duplicate(true)
 	journal_loose_ends = data.get("journal_loose_ends", {}).duplicate(true)

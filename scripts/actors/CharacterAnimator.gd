@@ -39,7 +39,7 @@ static func _add_directional_sheet(frames: SpriteFrames, action_name: String, te
 		push_warning("Character animation sheet not found: %s" % texture_path)
 		return
 
-	var frame_width: int = maxi(1, int(sheet.get_width() / TOTAL_FRAMES))
+	var frame_width: int = maxi(1, int(floor(float(sheet.get_width()) / float(TOTAL_FRAMES))))
 	var frame_height: int = sheet.get_height()
 
 	for dir_idx in DIRECTIONS.size():
