@@ -4,6 +4,7 @@ const CharacterAnimator = preload("res://scripts/actors/CharacterAnimator.gd")
 @export var npc_id := ""
 @export var npc_name := "Resident"
 @export var body_color := Color(0.65, 0.55, 0.45, 1)
+@export var facing_dir := Vector2.DOWN
 @export_multiline var default_line := "..."
 @onready var body_visual: Polygon2D = $BodyVisual
 @onready var head_visual: Polygon2D = $HeadVisual
@@ -16,13 +17,17 @@ func _ready() -> void:
 	if not sprite_key.is_empty():
 		body_visual.visible = false
 		head_visual.visible = false
-		CharacterAnimator.configure(animated_sprite, sprite_key)
+		CharacterAnimator.configure(animated_sprite, sprite_key, facing_dir)
 	else:
 		animated_sprite.visible = false
 	name_label.text = npc_name
 	interactable.prompt_text = "Talk to %s" % npc_name
 	interactable.interacted.connect(_on_interacted)
-func _on_interacted(_actor: Node) -> void:
+func _on_interacted(actor: Node) -> void:
+	if animated_sprite.visible and actor is Node2D:
+		var to_actor := (actor.global_position - global_position).normalized()
+		if to_actor != Vector2.ZERO:
+			CharacterAnimator.play_directional(animated_sprite, "idle", to_actor)
 	match npc_id:
 		"conductor":
 			GameState.show_notice("Conductor: \"End of the ordinary timetable. Watch your step—the rails inside don't always agree on where they're going.\"")
