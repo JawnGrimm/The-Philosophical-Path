@@ -19,7 +19,7 @@ func _ready() -> void:
 	_ensure_default_inputs()
 	body_visual.visible = false
 	head_visual.visible = false
-	CharacterAnimator.configure(animated_sprite, "player")
+	CharacterAnimator.configure(animated_sprite, "player", facing_dir)
 	interact_pivot.rotation = facing_dir.angle()
 func _physics_process(delta: float) -> void:
 	match state:
@@ -54,6 +54,7 @@ func set_state(new_state: State) -> void:
 	if state != State.FREE:
 		_set_current_target(null)
 		velocity = Vector2.ZERO
+		CharacterAnimator.play_directional(animated_sprite, "idle", facing_dir)
 func begin_boulder_push(boulder: Node) -> void:
 	_active_boulder = boulder
 	set_state(State.PUSHING_BOULDER)
@@ -70,7 +71,8 @@ func _process_free_movement() -> void:
 		interact_pivot.rotation = facing_dir.angle()
 	velocity = input_vec * move_speed
 	move_and_slide()
-	animated_sprite.play("walk" if input_vec.length_squared() > 0.0 else "idle")
+	var action := "walk" if input_vec.length_squared() > 0.0 else "idle"
+	CharacterAnimator.play_directional(animated_sprite, action, facing_dir)
 func _process_boulder_push(delta: float) -> void:
 	if _active_boulder == null or not _active_boulder.has_method("step_push_from_player"):
 		end_boulder_push()
