@@ -25,7 +25,7 @@ func _ready() -> void:
 	interactable.interacted.connect(_on_interacted)
 func _on_interacted(actor: Node) -> void:
 	if animated_sprite.visible and actor is Node2D:
-		var to_actor := (actor.global_position - global_position).normalized()
+		var to_actor: Vector2 = ((actor as Node2D).global_position - global_position).normalized()
 		if to_actor != Vector2.ZERO:
 			CharacterAnimator.play_directional(animated_sprite, "idle", to_actor)
 	match npc_id:
