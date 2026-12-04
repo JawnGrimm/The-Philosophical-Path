@@ -1,47 +1,60 @@
 extends RefCounted
 
-const FRAME_SIZE := Vector2i(16, 32)
-const FRAMES_PER_DIRECTION := 6
-const DIRECTION_ORDER := ["down", "up", "left", "right"]
-const ANIMATION_FPS := 8.0
+const DIRECTIONS: Array[String] = ["right", "up", "left", "down"]
+const FRAMES_PER_DIR: int = 6
+const TOTAL_FRAMES: int = 24
+const ANIMATION_FPS: float = 8.0
 
-static func configure(sprite: AnimatedSprite2D, character_key: String) -> void:
+
+static func configure(sprite: AnimatedSprite2D, character_key: String, initial_dir: Vector2 = Vector2.DOWN) -> void:
 	var frames := SpriteFrames.new()
-	_add_directional_sheet(frames, character_key, "idle")
-	_add_directional_sheet(frames, character_key, "walk")
+	_add_directional_sheet(frames, "idle", "res://assets/characters/%s_idle.png" % character_key)
+	_add_directional_sheet(frames, "walk", "res://assets/characters/%s_walk.png" % character_key)
 	sprite.sprite_frames = frames
+	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	sprite.position = Vector2(0.0, -14.0)
-	play(sprite, "down", false)
+	play_directional(sprite, "idle", initial_dir)
 
-static func play(sprite: AnimatedSprite2D, direction: String, moving: bool) -> void:
-	var animation_name := ("walk_" if moving else "idle_") + direction
-	if sprite.sprite_frames != null and sprite.sprite_frames.has_animation(animation_name):
-		if sprite.animation != animation_name or not sprite.is_playing():
-			sprite.play(animation_name)
 
-static func direction_from_vector(direction: Vector2) -> String:
-	if absf(direction.x) > absf(direction.y):
-		return "right" if direction.x > 0.0 else "left"
-	return "down" if direction.y > 0.0 else "up"
+static func play_directional(sprite: AnimatedSprite2D, action: String, dir: Vector2) -> void:
+	if sprite.sprite_frames == null:
+		return
+	var dir_name := _dir_to_name(dir)
+	var anim_name := "%s_%s" % [action, dir_name]
+	if sprite.sprite_frames.has_animation(anim_name) and sprite.animation != anim_name:
+		sprite.play(anim_name)
+	elif not sprite.is_playing() and sprite.sprite_frames.has_animation(anim_name):
+		sprite.play(anim_name)
 
-static func _add_directional_sheet(frames: SpriteFrames, character_key: String, movement: String) -> void:
-	var texture_path := "res://assets/characters/%s_%s.png" % [character_key, movement]
+
+static func _dir_to_name(dir: Vector2) -> String:
+	if absf(dir.x) > absf(dir.y):
+		return "right" if dir.x >= 0.0 else "left"
+	return "down" if dir.y >= 0.0 else "up"
+
+
+static func _add_directional_sheet(frames: SpriteFrames, action_name: String, texture_path: String) -> void:
 	var sheet := load(texture_path) as Texture2D
 	if sheet == null:
 		push_warning("Character animation sheet not found: %s" % texture_path)
 		return
-	for direction_index in DIRECTION_ORDER.size():
-		var direction: String = DIRECTION_ORDER[direction_index]
-		var animation_name := movement + "_" + direction
-		frames.add_animation(animation_name)
-		frames.set_animation_speed(animation_name, ANIMATION_FPS)
-		frames.set_animation_loop(animation_name, true)
-		for frame_index in FRAMES_PER_DIRECTION:
+
+	var frame_width: int = maxi(1, int(sheet.get_width() / TOTAL_FRAMES))
+	var frame_height: int = sheet.get_height()
+
+	for dir_idx in DIRECTIONS.size():
+		var anim_name := "%s_%s" % [action_name, DIRECTIONS[dir_idx]]
+		frames.add_animation(anim_name)
+		frames.set_animation_speed(anim_name, ANIMATION_FPS)
+		frames.set_animation_loop(anim_name, true)
+
+		var start_frame := dir_idx * FRAMES_PER_DIR
+		for offset in FRAMES_PER_DIR:
+			var frame_index := start_frame + offset
 			var atlas_frame := AtlasTexture.new()
 			atlas_frame.atlas = sheet
-			var sheet_frame := direction_index * FRAMES_PER_DIRECTION + frame_index
 			atlas_frame.region = Rect2(
-				Vector2(FRAME_SIZE.x * sheet_frame, 0),
-				Vector2(FRAME_SIZE)
+				Vector2(frame_width * frame_index, 0),
+				Vector2(frame_width, frame_height)
 			)
-			frames.add_frame(animation_name, atlas_frame)
+			frames.add_frame(anim_name, atlas_frame)
